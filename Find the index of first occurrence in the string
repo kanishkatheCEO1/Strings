@@ -1,3 +1,4 @@
+//approach 1 (My first thought) // tc O(n*m) sc is O(m) because of string builder
 class Solution {
     public int strStr(String haystack, String needle) {
         int i = 0;
@@ -19,5 +20,28 @@ class Solution {
              s.setLength(0);
         }
          return -1;
+    }
+}
+
+
+//Approach 2 tc O(n*m) sc : o(1)
+
+class Solution{
+    public int strStr(String haystack, String needle){
+        int n = haystack.length();
+        int m = needle.length();
+
+        if(m > n){
+            return -1;
+        }
+
+        for(int i=0; i<=n-m; i++){
+            String sub = haystack.substring(i, i+m);
+            if(sub.equals(needle)){
+                return i;
+            }
+        }
+
+        return -1;
     }
 }
